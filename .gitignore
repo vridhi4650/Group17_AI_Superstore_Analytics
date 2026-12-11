@@ -1,0 +1,24 @@
+# Private API credentials
+.env
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Streamlit private credentials
+.streamlit/secrets.toml
+
+# Log files
+*.log

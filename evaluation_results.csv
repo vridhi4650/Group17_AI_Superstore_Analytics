@@ -1,0 +1,28 @@
+question,reference_sql,generated_sql,correct,verified,status,issues,response_time_seconds
+Show total sales,SELECT SUM(sales) FROM orders,SELECT SUM(sales) FROM orders;,True,True,VERIFIED,,14.64
+Show total profit,SELECT SUM(profit) FROM orders,SELECT SUM(profit) FROM orders,True,True,VERIFIED,,27.12
+Show total quantity,SELECT SUM(quantity) FROM orders,SELECT SUM(quantity) FROM orders,True,True,VERIFIED,,30.75
+Show average sales,SELECT AVG(sales) FROM orders,,False,False,ERROR,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",0.28
+Show average discount,SELECT AVG(discount) FROM orders,SELECT AVG(discount) FROM orders;,True,True,VERIFIED,,20.96
+Show total sales by region,"SELECT region, SUM(sales) FROM orders GROUP BY region","SELECT region, SUM(sales) FROM orders GROUP BY region;",True,True,VERIFIED,,32.13
+Show total profit by category,"SELECT category, SUM(profit) FROM orders GROUP BY category",,False,False,ERROR,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",1.02
+Show total sales by segment,"SELECT segment, SUM(sales) FROM orders GROUP BY segment","SELECT segment, SUM(sales) AS total_sales FROM orders GROUP BY segment;",True,True,VERIFIED,,18.29
+Show total quantity by category,"SELECT category, SUM(quantity) FROM orders GROUP BY category","SELECT category, SUM(quantity) AS total_quantity FROM orders GROUP BY category;",True,True,VERIFIED,,35.31
+Show average profit by region,"SELECT region, AVG(profit) FROM orders GROUP BY region","SELECT region, AVG(profit) FROM orders GROUP BY region;",True,True,VERIFIED,,34.91
+Show total sales in West,SELECT SUM(sales) FROM orders WHERE region = 'West',SELECT SUM(sales) FROM orders WHERE region = 'West',True,True,VERIFIED,,21.23
+Show total sales in East,SELECT SUM(sales) FROM orders WHERE region = 'East',SELECT SUM(sales) FROM orders WHERE region = 'East',True,True,VERIFIED,,15.51
+Show total profit in Central,SELECT SUM(profit) FROM orders WHERE region = 'Central',SELECT SUM(profit) FROM orders WHERE region = 'Central';,True,True,VERIFIED,,19.81
+Show total quantity in South,SELECT SUM(quantity) FROM orders WHERE region = 'South',,False,False,ERROR,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",0.22
+Show total sales for Furniture,SELECT SUM(sales) FROM orders WHERE category = 'Furniture',SELECT SUM(sales) FROM orders WHERE category = 'Furniture';,True,True,VERIFIED,,25.05
+Show total profit for Technology,SELECT SUM(profit) FROM orders WHERE category = 'Technology',SELECT SUM(profit) FROM orders WHERE category = 'Technology',True,True,VERIFIED,,18.38
+Show top 3 products by sales,"SELECT product_name, SUM(sales)
+     FROM orders GROUP BY product_name
+     ORDER BY SUM(sales) DESC LIMIT 3","SELECT product_name, SUM(sales) AS total_sales FROM orders GROUP BY product_name ORDER BY total_sales DESC LIMIT 3;",True,True,VERIFIED,,20.95
+Show top 5 states by profit,"SELECT state, SUM(profit)
+     FROM orders GROUP BY state
+     ORDER BY SUM(profit) DESC LIMIT 5","SELECT state, SUM(profit) AS total_profit FROM orders GROUP BY state ORDER BY total_profit DESC LIMIT 5;",True,True,VERIFIED,,18.78
+Show bottom 3 products by profit,"SELECT product_name, SUM(profit)
+     FROM orders GROUP BY product_name
+     ORDER BY SUM(profit) ASC LIMIT 3","SELECT product_name, SUM(profit) FROM orders GROUP BY product_name ORDER BY SUM(profit) ASC LIMIT 3;",True,True,VERIFIED,,21.44
+Show total sales by sub-category,"SELECT sub_category, SUM(sales)
+     FROM orders GROUP BY sub_category",,False,False,ERROR,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",0.72
